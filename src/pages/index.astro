@@ -1,20 +1,159 @@
 ---
+// 1. FRONTMATTER: JavaScript that runs at build time
+const name = "Yathin";
+
+const links = [
+  { label: "GitHub", href: "https://github.com/ymodulla" },
+  { label: "Email", href: "mailto:you@example.com" },
+];
+
+const projects: { title: string; description: string; href: string }[] = [];
 ---
 
+<!-- 2. TEMPLATE: HTML, plus {curly braces} to use the variables above -->
 <html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Port</title>
-	</head>
-	<body>
-		<h1>Yathin Modulla</h1>
-		<p>Aspiring Cybersecurity Professional. Currently pursuing a degree in Computer Science with a focus on cybersecurity.</p>
-		<nav>
-			<a href="https://github.com/yathinmodulla">GitHub</a>
-		</nav>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content="Cybersecurity portfolio of Yathin." />
+    <title>{name} | Cybersecurity</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>{name}</h1>
+        <p class="tagline">
+          Aspiring cybersecurity professional. Learning, building, and
+          documenting what I find along the way.
+        </p>
+        <nav>
+          {links.map((link) => <a href={link.href}>{link.label}</a>)}
+        </nav>
+      </header>
+
+      <section>
+        <h2>About</h2>
+        <p>
+          I’m focused on cybersecurity and building skills through hands-on
+          projects. This site is where I’ll share what I build and learn.
+        </p>
+      </section>
+
+      <section>
+        <h2>Projects</h2>
+        {
+          projects.length === 0 ? (
+            <p class="muted">First projects coming soon.</p>
+          ) : (
+            <ul>
+              {projects.map((project) => (
+                <li>
+                  <a href={project.href}>{project.title}</a>
+                  <p>{project.description}</p>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </section>
+    </main>
+
+    <footer>
+      <p class="muted">© {new Date().getFullYear()} {name}</p>
+    </footer>
+  </body>
 </html>
+
+<!-- 3. STYLES -->
+<style is:global>
+  :root {
+    --bg: #fafafa;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #0a7d4f;
+    --border: #e3e3e3;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e0f;
+      --text: #ededed;
+      --muted: #9a9a9a;
+      --accent: #3ddc97;
+      --border: #2a2a2c;
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  main {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 4rem 1.5rem 2rem;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    letter-spacing: -0.02em;
+    margin: 0 0 0.5rem;
+  }
+
+  h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin: 3rem 0 1rem;
+  }
+
+  a {
+    color: var(--accent);
+  }
+
+  nav {
+    display: flex;
+    gap: 1.25rem;
+    margin-top: 1.25rem;
+    font-family: ui-monospace, monospace;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  li {
+    border-top: 1px solid var(--border);
+    padding: 1rem 0;
+  }
+
+  .tagline {
+    font-size: 1.15rem;
+    color: var(--muted);
+  }
+
+  .muted {
+    color: var(--muted);
+  }
+
+  footer {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.9rem;
+  }
+</style>
