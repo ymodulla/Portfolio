@@ -1,0 +1,111 @@
+---
+// Props: values each page passes in when it uses this layout
+interface Props {
+  title: string;
+  description?: string;
+}
+const {
+  title,
+  description = "Cybersecurity portfolio of Yathin Modulla.",
+} = Astro.props;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a href="/" class="brand">Yathin Modulla</a>
+      <nav class="site-nav">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer>
+      <p class="muted">© {new Date().getFullYear()} Yathin Modulla</p>
+    </footer>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    --bg: #fafafa;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #0a7d4f;
+    --border: #e3e3e3;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e0e0f;
+      --text: #ededed;
+      --muted: #9a9a9a;
+      --accent: #3ddc97;
+      --border: #2a2a2c;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    line-height: 1.6;
+  }
+
+  .site-header, main, footer {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    font-family: ui-monospace, monospace;
+  }
+
+  .brand { color: var(--text); text-decoration: none; font-weight: bold; }
+  .site-nav { display: flex; gap: 1.25rem; }
+
+  main { padding-top: 3rem; padding-bottom: 2rem; }
+
+  h1 { font-size: 2.5rem; letter-spacing: -0.02em; margin: 0 0 0.5rem; }
+
+  h2 {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin: 3rem 0 1rem;
+  }
+
+  a { color: var(--accent); }
+
+  .tagline { font-size: 1.15rem; color: var(--muted); }
+  .links { display: flex; gap: 1.25rem; margin-top: 1.25rem; font-family: ui-monospace, monospace; }
+  .muted { color: var(--muted); }
+
+  .projects { list-style: none; padding: 0; }
+  .projects li { border-top: 1px solid var(--border); padding: 1rem 0; }
+
+  footer { padding-top: 2rem; padding-bottom: 2rem; border-top: 1px solid var(--border); font-size: 0.9rem; }
+</style>
